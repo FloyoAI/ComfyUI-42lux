@@ -1,0 +1,1054 @@
+{
+  "id": "30407b30-c4ff-4d08-ad71-ab5ee7ceb5b1",
+  "revision": 0,
+  "last_node_id": 19,
+  "last_link_id": 24,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "SamplerCustomAdvanced",
+      "pos": [
+        3268.6650390625,
+        104.26934814453125
+      ],
+      "size": [
+        202.51666259765625,
+        326
+      ],
+      "flags": {},
+      "order": 16,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "noise",
+          "type": "NOISE",
+          "link": 1
+        },
+        {
+          "name": "guider",
+          "type": "GUIDER",
+          "link": 2
+        },
+        {
+          "name": "sampler",
+          "type": "SAMPLER",
+          "link": 3
+        },
+        {
+          "name": "sigmas",
+          "type": "SIGMAS",
+          "link": 4
+        },
+        {
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 5
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "LATENT",
+          "links": [
+            13
+          ]
+        },
+        {
+          "name": "denoised_output",
+          "type": "LATENT",
+          "links": null
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.3.42",
+        "Node name for S&R": "SamplerCustomAdvanced",
+        "widget_ue_connectable": {}
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 2,
+      "type": "SaveImage",
+      "pos": [
+        3702.909912109375,
+        104.26934814453125
+      ],
+      "size": [
+        210,
+        270
+      ],
+      "flags": {},
+      "order": 18,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 6
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.3.44",
+        "Node name for S&R": "SaveImage",
+        "widget_ue_connectable": {}
+      },
+      "widgets_values": [
+        "ComfyUI"
+      ]
+    },
+    {
+      "id": 3,
+      "type": "NunchakuFluxDiTLoader",
+      "pos": [
+        1451.7703857421875,
+        229.48988342285156
+      ],
+      "size": [
+        270,
+        202
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            22
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfyui-nunchaku",
+        "ver": "0.3.2",
+        "Node name for S&R": "NunchakuFluxDiTLoader",
+        "widget_ue_connectable": {}
+      },
+      "widgets_values": [
+        "svdq-int4_r32-flux.1-dev.safetensors",
+        0,
+        "nunchaku-fp16",
+        "auto",
+        0,
+        "bfloat16",
+        "enabled"
+      ]
+    },
+    {
+      "id": 4,
+      "type": "VAELoader",
+      "pos": [
+        1451.7703857421875,
+        111.65869903564453
+      ],
+      "size": [
+        270,
+        60
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "links": [
+            14,
+            19
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.3.42",
+        "Node name for S&R": "VAELoader",
+        "widget_ue_connectable": {}
+      },
+      "widgets_values": [
+        "ae.safetensors"
+      ]
+    },
+    {
+      "id": 5,
+      "type": "SoulSamplerHybrid",
+      "pos": [
+        2977.80078125,
+        518.8146362304688
+      ],
+      "size": [
+        245,
+        202
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "SAMPLER",
+          "type": "SAMPLER",
+          "links": [
+            3
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "ComfyUI-42lux",
+        "ver": "25cf5e1ba1624026db1da5796996f2261c9bc5c1",
+        "Node name for S&R": "SoulSamplerHybrid",
+        "widget_ue_connectable": {}
+      },
+      "widgets_values": [
+        3,
+        -1,
+        true,
+        0.1,
+        1.4,
+        1.3,
+        0.7
+      ]
+    },
+    {
+      "id": 6,
+      "type": "RandomNoise",
+      "pos": [
+        2977.80078125,
+        104.26934814453125
+      ],
+      "size": [
+        245,
+        82
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "NOISE",
+          "type": "NOISE",
+          "links": [
+            1
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.3.42",
+        "Node name for S&R": "RandomNoise",
+        "widget_ue_connectable": {}
+      },
+      "widgets_values": [
+        42,
+        "fixed"
+      ]
+    },
+    {
+      "id": 7,
+      "type": "BasicGuider",
+      "pos": [
+        2977.80078125,
+        246.45111083984375
+      ],
+      "size": [
+        245,
+        46
+      ],
+      "flags": {},
+      "order": 15,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 7
+        },
+        {
+          "name": "conditioning",
+          "type": "CONDITIONING",
+          "link": 8
+        }
+      ],
+      "outputs": [
+        {
+          "name": "GUIDER",
+          "type": "GUIDER",
+          "links": [
+            2
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.3.42",
+        "Node name for S&R": "BasicGuider",
+        "widget_ue_connectable": {}
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 8,
+      "type": "HighResFixApply",
+      "pos": [
+        2718.44775390625,
+        102.6830062866211
+      ],
+      "size": [
+        210,
+        126
+      ],
+      "flags": {},
+      "order": 12,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 9
+        },
+        {
+          "name": "conditioning",
+          "type": "CONDITIONING",
+          "link": 10
+        },
+        {
+          "name": "target_width",
+          "type": "INT",
+          "widget": {
+            "name": "target_width"
+          },
+          "link": 11
+        },
+        {
+          "name": "target_height",
+          "type": "INT",
+          "widget": {
+            "name": "target_height"
+          },
+          "link": 12
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            7,
+            15
+          ]
+        },
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [
+            24
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "ComfyUI-42lux",
+        "ver": "cd8bfe2b2e020333a4c620c05d9ed27465da5ce1",
+        "Node name for S&R": "HighResFixApply",
+        "widget_ue_connectable": {}
+      },
+      "widgets_values": [
+        2048,
+        2048,
+        false
+      ]
+    },
+    {
+      "id": 9,
+      "type": "VAEDecode",
+      "pos": [
+        3517.0458984375,
+        104.26934814453125
+      ],
+      "size": [
+        140,
+        46
+      ],
+      "flags": {
+        "collapsed": false
+      },
+      "order": 17,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 13
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 14
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            6
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.3.42",
+        "Node name for S&R": "VAEDecode",
+        "widget_ue_connectable": {}
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 10,
+      "type": "BasicScheduler",
+      "pos": [
+        2977.80078125,
+        352.63287353515625
+      ],
+      "size": [
+        245,
+        106
+      ],
+      "flags": {},
+      "order": 13,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 15
+        }
+      ],
+      "outputs": [
+        {
+          "name": "SIGMAS",
+          "type": "SIGMAS",
+          "links": [
+            4
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.3.44",
+        "Node name for S&R": "BasicScheduler",
+        "widget_ue_connectable": {}
+      },
+      "widgets_values": [
+        "beta",
+        30,
+        1
+      ]
+    },
+    {
+      "id": 11,
+      "type": "ModelSamplingFlux",
+      "pos": [
+        1768.4478759765625,
+        498.81463623046875
+      ],
+      "size": [
+        260,
+        130
+      ],
+      "flags": {},
+      "order": 11,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 16
+        },
+        {
+          "name": "width",
+          "type": "INT",
+          "widget": {
+            "name": "width"
+          },
+          "link": 17
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "widget": {
+            "name": "height"
+          },
+          "link": 18
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            9
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.3.44",
+        "Node name for S&R": "ModelSamplingFlux",
+        "widget_ue_connectable": {}
+      },
+      "widgets_values": [
+        1.2000000000000002,
+        0.7000000000000002,
+        1024,
+        1024
+      ]
+    },
+    {
+      "id": 12,
+      "type": "Note",
+      "pos": [
+        1451.7703857421875,
+        908.8146362304688
+      ],
+      "size": [
+        268.6889953613281,
+        159.63595581054688
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {
+        "widget_ue_connectable": {}
+      },
+      "widgets_values": [
+        "Working range: 0.2-1.0\n\nFor most cases, use 0.2-0.4 to resolve stripping artifacts at higher resolutions.\n\nI highly recommend nunchaku models, as inference time increases dramatically at higher resolutions. Normal Flux models are also supported."
+      ],
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 13,
+      "type": "FluxEmptyLatentSizePicker",
+      "pos": [
+        1769.4512939453125,
+        102.6830062866211
+      ],
+      "size": [
+        260,
+        340
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "vae",
+          "shape": 7,
+          "type": "VAE",
+          "link": 19
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            5
+          ]
+        },
+        {
+          "name": "width",
+          "type": "INT",
+          "links": [
+            11,
+            17
+          ]
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "links": [
+            12,
+            18
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "ComfyUI-42lux",
+        "ver": "cd8bfe2b2e020333a4c620c05d9ed27465da5ce1",
+        "Node name for S&R": "FluxEmptyLatentSizePicker",
+        "widget_ue_connectable": {}
+      },
+      "widgets_values": [
+        "4MP",
+        "1:1",
+        1,
+        0,
+        0,
+        "vae_sample",
+        0.1,
+        42,
+        "fixed"
+      ]
+    },
+    {
+      "id": 14,
+      "type": "CLIPTextEncode",
+      "pos": [
+        2075.3154296875,
+        102.6830062866211
+      ],
+      "size": [
+        600.75732421875,
+        387.1150817871094
+      ],
+      "flags": {
+        "collapsed": false
+      },
+      "order": 8,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 20
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [
+            10
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.3.42",
+        "Node name for S&R": "CLIPTextEncode",
+        "widget_ue_connectable": {}
+      },
+      "widgets_values": [
+        "8k, hyper-realistic, cinematic quality, photorealistic, HDR, high-fashion editorial photography, sharp detail, minimalist composition, vibrant tones, matte finish. Subject: Minimalist Grace, a stunning female model with flawless porcelain skin and a poised expression. She wears a couture headpiece crafted from delicate white fabric petals and diamonds that cascade seamlessly into her high-neck floral gown. Her look is elevated by statement drop earrings featuring large faceted gemstones that catch the light. Her makeup is refined, with soft blush tones, bold lashes, and glossy coral lips, exuding elegance and sophistication. She wears a floral sating dress. Instructions: Capture a close-up editorial portrait in a minimalist studio setting with a clean white background to enhance the monochromatic floral textures. Use soft, diffused lighting to highlight the intricate details of the headpiece, the luminous gemstone earrings, and the model’s radiant complexion. Camera Settings: Canon EOS R5, 85mm f/1.8 lens, ISO 100, f/2.8 aperture, 1/200 shutter speed. Use softbox lighting to create even illumination and subtle highlights, ensuring a polished, high-fashion result."
+      ]
+    },
+    {
+      "id": 15,
+      "type": "NunchakuFluxLoraLoader",
+      "pos": [
+        1451.7703857421875,
+        768.9834594726562
+      ],
+      "size": [
+        270,
+        82
+      ],
+      "flags": {},
+      "order": 10,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 21
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            16
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfyui-nunchaku",
+        "ver": "0.3.2",
+        "Node name for S&R": "NunchakuFluxLoraLoader",
+        "widget_ue_connectable": {}
+      },
+      "widgets_values": [
+        "42lux-highres-fix-v2-64.safetensors",
+        0.4200000000000001
+      ]
+    },
+    {
+      "id": 16,
+      "type": "NunchakuFluxLoraLoader",
+      "pos": [
+        1451.7703857421875,
+        489.3210754394531
+      ],
+      "size": [
+        270,
+        82
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 4,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 22
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            23
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfyui-nunchaku",
+        "ver": "0.3.2",
+        "Node name for S&R": "NunchakuFluxLoraLoader",
+        "widget_ue_connectable": {}
+      },
+      "widgets_values": [
+        "atomixFLUXUnet_v10_extracted_lora_rank_128-fp16.safetensors",
+        0.4200000000000001
+      ]
+    },
+    {
+      "id": 17,
+      "type": "NunchakuFluxLoraLoader",
+      "pos": [
+        1451.7703857421875,
+        629.1522827148438
+      ],
+      "size": [
+        270,
+        82
+      ],
+      "flags": {},
+      "order": 9,
+      "mode": 4,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 23
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            21
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfyui-nunchaku",
+        "ver": "0.3.2",
+        "Node name for S&R": "NunchakuFluxLoraLoader",
+        "widget_ue_connectable": {}
+      },
+      "widgets_values": [
+        "42lux-highres-fix-v2-64.safetensors",
+        1.0000000000000002
+      ]
+    },
+    {
+      "id": 18,
+      "type": "FluxGuidance",
+      "pos": [
+        2718.44775390625,
+        288.81463623046875
+      ],
+      "size": [
+        210,
+        58
+      ],
+      "flags": {},
+      "order": 14,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "conditioning",
+          "type": "CONDITIONING",
+          "link": 24
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [
+            8
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.3.42",
+        "Node name for S&R": "FluxGuidance",
+        "widget_ue_connectable": {}
+      },
+      "widgets_values": [
+        3
+      ]
+    },
+    {
+      "id": 19,
+      "type": "DualCLIPLoader",
+      "pos": [
+        1451.7703857421875,
+        -76.17249298095703
+      ],
+      "size": [
+        270,
+        130
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [
+            20
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.3.40",
+        "Node name for S&R": "DualCLIPLoader",
+        "widget_ue_connectable": {}
+      },
+      "widgets_values": [
+        "clip_l.safetensors",
+        "t5xxl_fp16.safetensors",
+        "flux",
+        "default"
+      ]
+    }
+  ],
+  "links": [
+    [
+      1,
+      6,
+      0,
+      1,
+      0,
+      "NOISE"
+    ],
+    [
+      2,
+      7,
+      0,
+      1,
+      1,
+      "GUIDER"
+    ],
+    [
+      3,
+      5,
+      0,
+      1,
+      2,
+      "SAMPLER"
+    ],
+    [
+      4,
+      10,
+      0,
+      1,
+      3,
+      "SIGMAS"
+    ],
+    [
+      5,
+      13,
+      0,
+      1,
+      4,
+      "LATENT"
+    ],
+    [
+      6,
+      9,
+      0,
+      2,
+      0,
+      "IMAGE"
+    ],
+    [
+      7,
+      8,
+      0,
+      7,
+      0,
+      "MODEL"
+    ],
+    [
+      8,
+      18,
+      0,
+      7,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      9,
+      11,
+      0,
+      8,
+      0,
+      "MODEL"
+    ],
+    [
+      10,
+      14,
+      0,
+      8,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      11,
+      13,
+      1,
+      8,
+      2,
+      "INT"
+    ],
+    [
+      12,
+      13,
+      2,
+      8,
+      3,
+      "INT"
+    ],
+    [
+      13,
+      1,
+      0,
+      9,
+      0,
+      "LATENT"
+    ],
+    [
+      14,
+      4,
+      0,
+      9,
+      1,
+      "VAE"
+    ],
+    [
+      15,
+      8,
+      0,
+      10,
+      0,
+      "MODEL"
+    ],
+    [
+      16,
+      15,
+      0,
+      11,
+      0,
+      "MODEL"
+    ],
+    [
+      17,
+      13,
+      1,
+      11,
+      1,
+      "INT"
+    ],
+    [
+      18,
+      13,
+      2,
+      11,
+      2,
+      "INT"
+    ],
+    [
+      19,
+      4,
+      0,
+      13,
+      0,
+      "VAE"
+    ],
+    [
+      20,
+      19,
+      0,
+      14,
+      0,
+      "CLIP"
+    ],
+    [
+      21,
+      17,
+      0,
+      15,
+      0,
+      "MODEL"
+    ],
+    [
+      22,
+      3,
+      0,
+      16,
+      0,
+      "MODEL"
+    ],
+    [
+      23,
+      16,
+      0,
+      17,
+      0,
+      "MODEL"
+    ],
+    [
+      24,
+      8,
+      1,
+      18,
+      0,
+      "CONDITIONING"
+    ]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {
+    "ue_links": [],
+    "ds": {
+      "scale": 0.8390545288824579,
+      "offset": [
+        -1300.4096011177055,
+        278.7814975279528
+      ]
+    },
+    "frontendVersion": "1.23.4",
+    "links_added_by_ue": []
+  },
+  "version": 0.4
+}
