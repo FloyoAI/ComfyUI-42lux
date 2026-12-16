@@ -270,7 +270,7 @@ class HighResFixEmbedND(OriginalEmbedND):
             
             if comfy.model_management.is_device_mps(pos.device) or \
                comfy.model_management.is_intel_xpu() or \
-               comfy.model_management.is_directml_enabled():
+               getattr(comfy.model_management, "is_directml_enabled", lambda: False)():
                 device = torch.device("cpu")
             else:
                 device = pos.device
